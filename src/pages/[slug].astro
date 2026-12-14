@@ -8,6 +8,7 @@ import Share from '../components/Share.astro'
 import RelatedManga from '../components/RelatedManga.astro'
 import DailyReel from '../components/DailyReel.astro'
 import { getListedPosts, getPosts } from '../lib/posts'
+import { courseForArticle } from '../lib/ask'
 import { getCategory } from '../lib/categories'
 import { relatedPosts } from '../lib/related'
 import { pickRelatedManga } from '../lib/relatedManga'
@@ -27,6 +28,7 @@ interface Props {
 }
 const { post } = Astro.props
 const category = getCategory(post.category)
+const course = courseForArticle(post.category, post.slug)
 const categoryUrl = `${BLOG_PATH}category/${category.id}/`
 const titleParts = post.title.split('｜')
 
@@ -63,7 +65,7 @@ const heroWidth = hero ? Math.min(hero.w ?? 1360, 1360) : 0
   robots={post.noindex ? 'noindex, follow' : undefined}
   schema={postSchema(post)}
   preload={hero ? { href: imageUrl(hero.url, { w: 720 }), srcset: srcset(hero, HERO_WIDTHS), sizes: HERO_SIZES } : undefined}
-  cta={{ from: `blog-${category.id}`, watch: '#contact' }}
+  cta={{ from: `blog-${category.id}`, watch: '#contact', course }}
 >
   <article class="post">
     <header class="post-head">
@@ -122,7 +124,7 @@ const heroWidth = hero ? Math.min(hero.w ?? 1360, 1360) : 0
     </div>
 
     <footer class="post-foot">
-      <Ask category={post.category} />
+      <Ask category={post.category} course={course} />
       <AuthorBox />
       <DailyReel />
       {related.length > 0 && (

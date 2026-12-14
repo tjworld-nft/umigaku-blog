@@ -2,6 +2,7 @@
 // 全ページ共通の枠。ヘッダーとフッターは本体サイト（miura-diving.com）と同じ並び・同じ色にしてある。
 // メニューの中身は src/lib/site.ts、見た目は src/styles/blog.css。
 import '../styles/blog.css'
+import { categoryQuery } from '../lib/ask'
 import Icons from '../components/Icons.astro'
 import { BLOG_DESCRIPTION, BLOG_NAME, BLOG_PATH, BRAND, FOOTER_AREA, FOOTER_KNOW, FOOTER_NAV, LINE_URL, MOBILE_NAV, NAV, SITE, SOCIAL } from '../lib/site'
 import { imageUrl } from '../lib/image'
@@ -24,7 +25,7 @@ export interface Props {
   /** 最初に見える大きな画像（先読みして表示を早くする） */
   preload?: { href: string; srcset?: string; sizes?: string }
   /** スマホ下の追従ボタン。from はフォームの流入元、watch は「見えている間は引っ込める」要素 */
-  cta?: { from: string; watch?: string }
+  cta?: { from: string; watch?: string; course?: string }
 }
 
 const {
@@ -145,7 +146,7 @@ const year = new Date().getFullYear()
           <a href={LINE_URL} class="btn-line" target="_blank" rel="noopener noreferrer" data-ask="nav">
             <span class="line-mark"><svg aria-hidden="true"><use href="#i-line" /></svg></span>LINEで空きを聞く
           </a>
-          <a href={`${SITE}/contact/?from=blog-nav#form`} class="btn-outline">予約・お問い合わせフォーム</a>
+          <a href={`${SITE}/contact/?from=blog-nav${categoryQuery(cta?.course)}#form`} class="btn-outline">予約・お問い合わせフォーム</a>
         </div>
       </nav>
     </div>
@@ -204,7 +205,7 @@ const year = new Date().getFullYear()
         <a class="cta-line" href={LINE_URL} target="_blank" rel="noopener noreferrer" data-ask="bar">
           <svg aria-hidden="true"><use href="#i-line" /></svg>LINEで空きを聞く
         </a>
-        <a class="cta-form" href={`${SITE}/contact/?from=${cta.from}-bar#form`}>
+        <a class="cta-form" href={`${SITE}/contact/?from=${cta.from}-bar${categoryQuery(cta.course)}#form`}>
           <svg aria-hidden="true"><use href="#i-mail" /></svg>予約フォーム
         </a>
       </div>
@@ -248,7 +249,7 @@ const year = new Date().getFullYear()
         // 相談シート（本体サイトの /js/ask.js を借りる）。data-ask つきの「空きを聞く」ボタンを押すと、
         // コース・日にち・人数をえらぶだけで送る文面ができる画面をひらく。読めなければ、今までどおりLINEへ進む。
         // ⚠ 本体の js/ask.js の番号を上げたら、下の V も合わせる（本体の AGENTS.md「相談シート」）。
-        const V = '2026121403'
+        const V = '2026121404'
         const COURSE = { '体験ダイビング': 'trial', 'OWDライセンス': 'license', 'AOWライセンス': 'step', 'ファンダイビング': 'fun', 'リフレッシュ': 'refresh', 'マリンアクティビティ': 'snorkel' }
         if (!(window.HTMLDialogElement && document.createElement('dialog').showModal)) return
         let loading = null

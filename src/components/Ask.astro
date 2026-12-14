@@ -1,17 +1,18 @@
 ---
 // 記事・カテゴリの下の「相談の帯」。本体サイトの下層ページの終わり方（.ask）と同じ役割。
 // 中身（見出し・つなぐ先）は src/lib/ask.ts。下の4行は本体の相談帯と同じ事実。
-import { ASK } from '../lib/ask'
+import { categoryQuery, consultation } from '../lib/ask'
 import { getCategory, type CategoryId } from '../lib/categories'
 import { LINE_URL, SITE } from '../lib/site'
 
 interface Props {
   category: CategoryId
+  course?: string
 }
 const { category } = Astro.props
-const ask = ASK[category]
-const formCategory = getCategory(category).formCategory
-const form = `${SITE}/contact/?from=blog-${category}&category=${encodeURIComponent(formCategory)}#form`
+const formCategory = Astro.props.course ?? getCategory(category).formCategory
+const ask = consultation(category, formCategory)
+const form = `${SITE}/contact/?from=blog-${category}${categoryQuery(formCategory)}#form`
 ---
 
 <section class="ask" id="contact" aria-labelledby="ask-title" data-ask-cat={formCategory}>
