@@ -25,8 +25,8 @@ export const AUTHOR = {
 /** ヘッダー（PC） */
 export const NAV = [
   { label: '初心者ガイド', href: '/beginner-guide/' },
-  { label: '体験ダイビング', href: '/trial-diving/' },
   { label: 'ライセンス取得', href: '/license/' },
+  { label: 'リフレッシュ', href: '/refresh/' },
   { label: 'ファンダイビング', href: '/fun-diving/' },
   { label: 'スノーケリング', href: '/marine-activity/' },
   { label: '海の生き物図鑑', href: '/sea-life/' },
@@ -37,9 +37,10 @@ export const NAV = [
 export const MOBILE_NAV = [
   { label: 'ホーム', href: '/' },
   { label: '初心者ガイド', href: '/beginner-guide/' },
+  { label: 'ライセンス取得（OWD）', href: '/license/' },
+  { label: 'リフレッシュダイビング', href: '/refresh/' },
+  { label: 'ファンダイビング', href: '/fun-diving/' },
   { label: '体験ダイビング', href: '/trial-diving/' },
-  { label: 'ダイビングライセンス', href: '/license/' },
-  { label: 'ファンダイビング・リフレッシュ', href: '/fun-diving/' },
   { label: 'スノーケリング', href: '/marine-activity/' },
   { label: '海の生き物図鑑', href: '/sea-life/' },
   { label: 'まんがで読むダイビング', href: '/manga/' },
@@ -51,12 +52,12 @@ export const MOBILE_NAV = [
 /** フッターのメニュー（本体と同じ順） */
 export const FOOTER_NAV = [
   { label: '初心者ガイド', href: '/beginner-guide/' },
-  { label: '体験ダイビング', href: '/trial-diving/' },
   { label: 'ダイビングライセンス', href: '/license/' },
+  { label: 'リフレッシュダイビング', href: '/refresh/' },
+  { label: 'ファンダイビング', href: '/fun-diving/' },
+  { label: '体験ダイビング', href: '/trial-diving/' },
   { label: 'アドバンス講習（AOW）', href: '/advanced/' },
   { label: 'スペシャルティ講習', href: '/specialty/' },
-  { label: 'ファンダイビング', href: '/fun-diving/' },
-  { label: 'リフレッシュダイビング', href: '/refresh/' },
   { label: 'スノーケリング', href: '/marine-activity/' },
   { label: '秋冬のダイビング', href: '/winter-diving/' },
   { label: '海の生き物図鑑', href: '/sea-life/' },

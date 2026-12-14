@@ -34,7 +34,7 @@ const rest = posts.filter((p) => !featured.includes(p))
   title={`${category.name}｜${BLOG_NAME}`}
   description={category.lead}
   schema={categorySchema(category, posts)}
-  cta={{ from: `blog-${category.id}`, watch: '#contact' }}
+  cta={{ from: `blog-${category.id}`, watch: '#contact', course: category.formCategory }}
 >
   <div class="wrap page-end">
     <header class="page-head">

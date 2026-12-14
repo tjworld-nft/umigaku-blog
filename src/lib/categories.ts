@@ -27,7 +27,7 @@ export const CATEGORIES = [
     id: 'beginner',
     name: 'はじめての方へ',
     lead: '泳げなくても大丈夫か、一人で参加できるか、怖くないか。体験ダイビングやスノーケリングの日のこと、何年かぶりに潜る方のこと。始める前と、もう一度始める前に知りたいことを書いています。',
-    formCategory: '体験ダイビング',
+    formCategory: '', // 初めての人も復帰する人も読むため、記事ごとに決める
     featured: ['oyogenai-diving-2026-04-11', 'diving-hitori-sanka-2026-04-11', 'diving-kowai-kokufuku-2026-04-11'],
   },
   {
