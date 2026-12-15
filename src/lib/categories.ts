@@ -92,6 +92,7 @@ const RULES: [CategoryId, RegExp][] = [
 // （題を直してもカテゴリが動かないように。題からの判定は、これより後に書く記事にだけ効く）。
 // ---------------------------------------------------------------------------
 const OVERRIDES: Record<string, CategoryId> = {
+  'fun-diving-day-flow-2026-12-16': 'step-up', // 三浦のファンダイビングの流れ（題に「ライセンス」があり license に落ちるため）
   'diving-license-winter-miura-2026-10-10': 'license', // 冬にダイビングライセンスは取れる？三浦なら実技2日・
   'miura-4beach-experience-dives-2026-09-16': 'step-up', // 1日4本のビーチダイビングは4つの違う海｜三浦で経験
   'miura-owd-swim-fin-2026-09-12': 'license', // 三浦のPADIオープンウォーター講習｜泳いでいた人は
