@@ -8,6 +8,8 @@ import { LINE_URL, SITE } from '../lib/site'
 interface Props {
   category: CategoryId
   course?: string
+  // 「キャンセルは前日17時まで無料」を出さない（返金なしの福袋の記事で、正反対に読めるため）
+  hideCancel?: boolean
 }
 const { category } = Astro.props
 const formCategory = Astro.props.course ?? getCategory(category).formCategory
@@ -37,6 +39,6 @@ const form = `${SITE}/contact/?from=blog-${category}${categoryQuery(formCategory
     <li><svg aria-hidden="true"><use href="#i-clock" /></svg>営業時間 9:00〜16:00（不定休）</li>
     <li><svg aria-hidden="true"><use href="#i-train" /></svg>京急三崎口駅から無料送迎（要予約）</li>
     <li><svg aria-hidden="true"><use href="#i-pin" /></svg>開催場所・集合場所はご予約時にご案内</li>
-    <li><svg aria-hidden="true"><use href="#i-cal" /></svg>キャンセルは前日17時まで無料</li>
+    {!Astro.props.hideCancel && <li><svg aria-hidden="true"><use href="#i-cal" /></svg>キャンセルは前日17時まで無料</li>}
   </ul>
 </section>
