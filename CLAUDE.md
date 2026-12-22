@@ -243,3 +243,10 @@ Sanity の画像CDNに幅・形式（`auto=format`）・画質を指定する。
 - 見た目を変えるときは、スマホ幅（390px）で実際の記事を見て確かめる。確認する記事の例：
   新しい解説（`diving-license-winter-miura-2026-10-10`）、2025年の記事（`miura-diving-aow-boat-seahorse`・見出しが1段ずれている）、
   写真の多い現場レポート
+
+## 予約公開（2026-12-22 追加）
+
+- `publishedAt` に先の日時を入れた記事は、`src/lib/schedule.ts` がビルドから外す（ページ・一覧・フィード・サイトマップ・ほかの記事からのリンクの段落まで）。
+  時刻が過ぎてから最初のビルドで出る。ビルドは `.github/workflows` の `schedule`（UTC）が動かす。**予約するときは cron の行も足す。**
+- `GATES` に入れた記事は、相手のページが使える時だけ出す（海の福袋＝販売中のときだけ）。一度出たら消さない。
+- 下見：`BLOG_PATCH_FILE=…json BLOG_NOW=2027-01-01T09:00:00+09:00 BLOG_GATE=open npm run build`（Sanity に無い slug も下見できる）。
