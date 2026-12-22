@@ -250,3 +250,4 @@ Sanity の画像CDNに幅・形式（`auto=format`）・画質を指定する。
   時刻が過ぎてから最初のビルドで出る。ビルドは `.github/workflows` の `schedule`（UTC）が動かす。**予約するときは cron の行も足す。**
 - `GATES` に入れた記事は、相手のページが使える時だけ出す（海の福袋＝販売中のときだけ）。一度出たら消さない。
 - 下見：`BLOG_PATCH_FILE=…json BLOG_NOW=2027-01-01T09:00:00+09:00 BLOG_GATE=open npm run build`（Sanity に無い slug も下見できる）。
+- `publishedAt` は日本時間の朝9時より後にする（それより前は、記事の日付が前の日になる。日付は UTC で出しているため）。
