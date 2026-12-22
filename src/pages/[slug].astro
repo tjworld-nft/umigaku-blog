@@ -11,6 +11,7 @@ import { getListedPosts, getPosts } from '../lib/posts'
 import { courseForArticle } from '../lib/ask'
 import { getCategory } from '../lib/categories'
 import { relatedPosts } from '../lib/related'
+import { noticeFor } from '../lib/schedule'
 import { pickRelatedManga } from '../lib/relatedManga'
 import { postSchema } from '../lib/schema'
 import { ASK } from '../lib/ask'
@@ -28,6 +29,7 @@ interface Props {
 }
 const { post } = Astro.props
 const category = getCategory(post.category)
+const notice = noticeFor(post.slug)
 const course = courseForArticle(post.category, post.slug)
 const categoryUrl = `${BLOG_PATH}category/${category.id}/`
 const titleParts = post.title.split('｜')
@@ -102,6 +104,7 @@ const heroWidth = hero ? Math.min(hero.w ?? 1360, 1360) : 0
           />
         </div>
       )}
+      {notice && <p class="post-note">{notice}</p>}
       {post.dated && (
         <p class="post-note">
           この記事は{monthOf(post.date)}に書いたものです。開催場所や料金、講習の進め方は、いまと違うところがあります。いまの内容は
