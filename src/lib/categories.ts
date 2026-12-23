@@ -95,6 +95,7 @@ const OVERRIDES: Record<string, CategoryId> = {
   'thank-you-2026-miura-2026-12-27': 'news', // 年末のお礼と、2026年の海のふり返り
   'new-year-2027-miura-2027-01-01': 'news', // 新年のごあいさつ
   'umi-no-fukubukuro-2027-01-01': 'news', // 海の福袋2027
+  'kaeruankou-miura-2026-12-23': 'sea-life', // カエルアンコウはどこにいる？｜三浦で会った11日
   'winter-jellyfish-jogashima-2026-12-22': 'sea-life', // 冬の海にクラゲはいる？刺される？｜12月の城ヶ島
   'fun-diving-day-flow-2026-12-16': 'step-up', // 三浦のファンダイビングの流れ（題に「ライセンス」があり license に落ちるため）
   'diving-license-winter-miura-2026-10-10': 'license', // 冬にダイビングライセンスは取れる？三浦なら実技2日・
