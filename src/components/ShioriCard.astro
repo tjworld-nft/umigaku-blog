@@ -1,0 +1,22 @@
+---
+// 記事の途中に1つだけ置く「しおり」の札。本体の申し込みページ（日にちに丸をする遠足のしおり）へつなぐ。
+// どの記事に、どの札を出すかは src/lib/shiori.ts。料金と日にちは書かない（本体のページが正）。
+// 絵は本体の /image/shiori/（本体のページの表紙と同じ絵）。
+import type { ShioriCard } from '../lib/shiori'
+
+interface Props {
+  card: ShioriCard
+}
+const { card } = Astro.props
+---
+
+<aside class:list={['shiori-card', `shiori-card--${card.paper}`]} aria-label={card.label}>
+  <a href={card.href} data-tap="shiori_card">
+    <img src={`/image/shiori/${card.img}.webp`} alt="" width={card.w} height={card.h} loading="lazy" decoding="async" />
+    <span class="shiori-card__t">
+      <small>{card.label}</small>
+      <b>{card.title.map((t) => <span class="t-seg">{t}</span>)}</b>
+      <span class="shiori-card__go">{card.go}</span>
+    </span>
+  </a>
+</aside>
