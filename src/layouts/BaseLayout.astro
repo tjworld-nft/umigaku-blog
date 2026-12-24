@@ -246,6 +246,26 @@ const year = new Date().getFullYear()
         matchMedia('(min-width: 1200px)').addEventListener('change', (e) => { if (e.matches) set(false) })
       })()
       ;(() => {
+        // 押された数だけを数える（本体の /contact/tap.php。日付・種類・ページのパスだけで、だれが押したかは残さない）。
+        // 本体の js/main.js と同じ決まり。種類を足すときは、本体の tap.php の TAP_KINDS にも足す。
+        window.umiTap = (kind) => {
+          try {
+            if (!navigator.sendBeacon) return
+            if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return
+            const data = new FormData()
+            data.append('k', kind)
+            data.append('p', location.pathname.slice(0, 80))
+            navigator.sendBeacon('/contact/tap.php', data)
+          } catch {}
+        }
+        document.addEventListener('click', (e) => {
+          const a = !e.button && e.target.closest && e.target.closest('a[href]')
+          if (!a || a.closest('.uask') || a.matches('[data-ask]')) return // 相談シートを開くボタンは ask.js が数える
+          const kind = a.dataset.tap || (/^https?:\/\/(lin\.ee|line\.me|page\.line\.me)\//.test(a.href) ? 'line' : '')
+          if (kind) window.umiTap(kind)
+        }, true)
+      })()
+      ;(() => {
         // 相談シート（本体サイトの /js/ask.js を借りる）。data-ask つきの「空きを聞く」ボタンを押すと、
         // コース・日にち・人数をえらぶだけで送る文面ができる画面をひらく。読めなければ、今までどおりLINEへ進む。
         // ⚠ 本体の js/ask.js の番号を上げたら、下の V も合わせる（本体の AGENTS.md「相談シート」）。
